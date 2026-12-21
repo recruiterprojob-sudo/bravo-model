@@ -43,10 +43,32 @@
   calm.addEventListener('change', queueMove);
   movePhoto();
 
-  // «Условия»: прокрутка без #terms в адресе, иначе после обновления страница открывалась бы со второго экрана
+  // «Условия»: мягкая прокрутка ко второму экрану. Без #terms в адресе,
+  // иначе после обновления страница открывалась бы со второго экрана
+  const SCROLL_TIME = 1400; // длительность в миллисекундах, больше — медленнее
+  let run = 0;
+  const stopScroll = () => { run += 1; };
+  ['wheel', 'touchstart', 'keydown'].forEach((type) => window.addEventListener(type, stopScroll, { passive: true }));
   document.querySelector('.more').addEventListener('click', (event) => {
     event.preventDefault();
-    document.querySelector('.page').scrollIntoView();
+    const from = window.scrollY;
+    const distance = document.querySelector('.page').getBoundingClientRect().top;
+    if (calm.matches) {
+      window.scrollTo(0, from + distance);
+      return;
+    }
+    run += 1;
+    const current = run;
+    let start;
+    const step = (now) => {
+      if (current !== run) return; // человек начал листать сам
+      start ??= now;
+      const progress = Math.min((now - start) / SCROLL_TIME, 1);
+      window.scrollTo(0, from + distance * (1 - Math.cos(Math.PI * progress)) / 2);
+      movePhoto();
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   });
 
   // Без этого обработчика Safari на iPhone может не показывать цвет нажатой кнопки

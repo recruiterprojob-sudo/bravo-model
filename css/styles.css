@@ -51,11 +51,12 @@ img, svg { display: block; }
 .page { position: relative; display: flex; flex-direction: column; align-items: center; grid-area: 3 / 1; margin-top: -1px; min-height: 100vh; min-height: 100lvh; padding: 32px max(var(--gutter), calc(50% - 585px)) 20px; background: var(--deep); }
 h2 { display: flex; align-items: center; gap: 18px; width: 100%; margin: auto 0 12px; font-size: min(9.5vw, 56px); font-weight: 300; line-height: 1.1; text-transform: uppercase; }
 h2::after { content: ""; flex: 1; height: 2px; background: var(--red); }
-.terms { display: grid; width: 100%; margin: 0 0 22px; padding: 0; list-style: none; }
+.terms { display: grid; width: 100%; margin: 0; padding: 0; list-style: none; }
 .terms li { display: grid; grid-template-columns: 26px 1fr; column-gap: 14px; align-items: center; padding: 11px 0; border-bottom: 1px solid rgb(255 255 255 / .13); }
 .terms svg { grid-row: span 2; width: 26px; height: 26px; fill: none; stroke: var(--red); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .terms h3 { font-size: 16px; font-weight: 600; line-height: 1.35; }
 .terms p { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.page__cta { margin: 34px 0 14px; font-size: min(15px, 3.85vw); font-weight: 500; text-align: center; }
 .page__note { margin-top: 14px; color: var(--muted); font-size: 14px; }
 .copyright { margin-top: auto; padding-top: 28px; color: #8c8c8c; font-size: 12px; text-align: center; }
 .copyright span { white-space: nowrap; }
@@ -104,7 +105,6 @@ h1 span::after { margin-left: -.34em; }
 .more svg { width: 18px; height: 18px; fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) { .more:hover { background: #fff; color: var(--red); } }
 .more:active { background: #fff; color: var(--red); transition-duration: 0s; }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 @media (min-width: 600px) and (min-height: 540px) {
   :root { --gutter: 40px; }
@@ -142,7 +142,8 @@ h1 span::after { margin-left: -.34em; }
   .hero__note { font-size: 16px; }
   .page { align-items: flex-start; }
   h2 { margin-bottom: 40px; }
-  .terms { grid-template-columns: repeat(3, 1fr); gap: 0 48px; margin-bottom: 48px; }
+  .terms { grid-template-columns: repeat(3, 1fr); gap: 0 48px; }
+  .page__cta { margin: 56px 0 18px; font-size: 18px; text-align: left; }
   .terms li { grid-template-columns: 1fr; align-content: start; padding: 28px 0; }
   .terms svg { grid-row: auto; width: 34px; height: 34px; margin-bottom: 18px; }
   .terms h3 { font-size: 20px; }
