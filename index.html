@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bravo Model Agency: ищем моделей для съёмок</title>
+  <meta name="description" content="Bravo Model Agency набирает моделей от 18 лет для съёмок каталогов и рекламы. Опыт не обязателен, кастинг бесплатный.">
+  <meta property="og:title" content="Bravo Model Agency: ищем моделей для съёмок">
+  <meta property="og:description" content="Модели от 18 лет, можно без опыта. Кастинг бесплатный.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e32040'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <img class="logo" src="img/logo.webp" width="778" height="282" alt="Bravo Model Agency">
+  </header>
+
+  <main>
+  <section class="hero">
+    <!-- Фоновое фото. Затемнение снизу задаётся в css/styles.css, .photo::after -->
+    <div class="photo"><img src="img/background.jpg" width="736" height="1104" alt=""></div>
+    <div class="hero__text">
+      <h1><span>Ищем</span> моделей</h1>
+      <p class="hero__offer">Открой для себя мир моделинга</p>
+      <!-- Ник и номер задаются в начале js/main.js -->
+      <div class="messengers" role="group" aria-label="Связаться с нами">
+        <a class="btn" data-contact="telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.500L18 7l-7 8 6 4.500Z"/><path d="M9 13.500V20l3-3.500"/></svg>Telegram</a>
+        <a class="btn" data-contact="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500 5 16a8.500 8.500 0 1 1 3.200 3.100Z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.800-2-1-1 .8c-1-.5-1.800-1.300-2.300-2.300l.8-1-1-2Z"/></svg>WhatsApp</a>
+      </div>
+      <p class="hero__note">Съёмки для каталогов и&nbsp;рекламы, можно без&nbsp;опыта. Кастинг бесплатный, оплата по&nbsp;договору. Напиши нам, расскажем, как&nbsp;всё проходит. Набор от&nbsp;18&nbsp;лет.</p>
+    </div>
+    <!-- Данные компании, нужны до запуска рекламы:
+    <address class="company"><span>Юрлицо и рег. номер</span> <span>Город, улица, дом</span></address>
+    -->
+    <a class="more" href="#terms">Условия<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+  </section>
+
+  <!-- Вторая страница: пока пустая, содержимое вставляйте внутрь -->
+  <section class="page" id="terms"></section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
