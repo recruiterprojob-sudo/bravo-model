@@ -83,8 +83,8 @@ h1 span::after { margin-left: -.34em; }
 }
 .btn:active { background: #fff; box-shadow: 0 6px 34px rgb(255 255 255 / .3); color: var(--red); transition-duration: 0s; }
 .btn svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-/* Описание стоит посередине между кнопками и надписью «Условия» */
-.hero__note { align-self: center; width: 100%; max-width: 360px; margin: 14px 0 10px; padding: 14px 8px; border: 1px solid rgb(255 255 255 / .14); border-radius: 18px; background: linear-gradient(rgb(255 255 255 / .13), rgb(255 255 255 / .06)); font-size: clamp(12px, 3.65vw, 15px); font-weight: 500; line-height: 1.5; text-wrap: balance; }
+/* Призыв написать стоит посередине между кнопками и надписью «Условия» */
+.hero__note { align-self: center; margin-bottom: -4px; padding: 10px 0; font-size: min(15px, 4vw); font-weight: 500; line-height: 1.5; }
 .company { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin-top: 14px; color: var(--muted); font-size: 12px; font-style: normal; }
 
 /* Ссылка на вторую страницу */
@@ -98,13 +98,12 @@ h1 span::after { margin-left: -.34em; }
   :root { --header: 48px; }
   .hero__offer { margin: 6px 0 12px; }
   .btn { min-height: 48px; }
-  .hero__note { margin: 10px 0 6px; padding: 9px 5px; border-radius: 14px; line-height: 1.4; }
   .company { margin-top: 8px; }
 }
 @media (min-width: 600px) and (min-height: 540px) {
   :root { --gutter: 40px; }
   .hero__offer { font-size: 17px; }
-  .hero__note { max-width: 440px; padding: 18px 20px; font-size: 16px; }
+  .hero__note { font-size: 17px; }
   .company { font-size: 14px; }
 }
 /* Телефон на боку и десктоп: текст слева, фото справа плавно переходит в фон */
@@ -121,8 +120,7 @@ h1 span::after { margin-left: -.34em; }
   h1 span::before { display: none; }
   .hero__offer { margin: 6px 0 12px; }
   .btn { min-height: 46px; }
-  /* Сбоку от фото рамка не нужна, там описание обычным текстом */
-  .hero__note { width: auto; margin: 0 0 -4px; padding: 6px 0; border: 0; background: none; color: #d2d2d2; font-size: 14px; font-weight: 400; }
+  .hero__note { font-size: 14px; }
   .company { justify-content: flex-start; margin-top: 6px; }
 }
 @media (min-width: 900px) and (min-height: 540px) and (orientation: landscape) {
@@ -131,7 +129,7 @@ h1 span::after { margin-left: -.34em; }
   .hero__text { grid-template-rows: .7fr auto auto auto 1fr; }
   .hero__offer { margin: 2.4vh 0 3.4vh; font-size: clamp(14px, 1.2vw, 18px); }
   .btn { min-height: 56px; }
-  .hero__note { max-width: 400px; font-size: 15px; line-height: 1.7; }
+  .hero__note { font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
