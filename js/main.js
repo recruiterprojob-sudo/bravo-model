@@ -43,6 +43,12 @@
   calm.addEventListener('change', queueMove);
   movePhoto();
 
+  // «Условия»: прокрутка без #terms в адресе, иначе после обновления страница открывалась бы со второго экрана
+  document.querySelector('.more').addEventListener('click', (event) => {
+    event.preventDefault();
+    document.querySelector('.page').scrollIntoView();
+  });
+
   // Без этого обработчика Safari на iPhone может не показывать цвет нажатой кнопки
   document.addEventListener('touchstart', () => {}, { passive: true });
 })();

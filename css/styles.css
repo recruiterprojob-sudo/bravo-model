@@ -7,7 +7,7 @@
   --gutter: 20px;
   --vh: 1vh; /* 1% высоты экрана. Скрипт в index.html запоминает её при открытии: см. там */
   --top: clamp(16px, 3.4 * var(--vh), 32px); /* отступ сверху на телефоне: логотип и фото опускаются вместе */
-  --bottom: 56px; /* место под «Условия» внизу первого экрана */
+  --bottom: 60px; /* место под «Условия» внизу первого экрана */
   color-scheme: dark;
 }
 @supports (height: 1svh) { :root { --vh: 1svh; } }
@@ -86,14 +86,14 @@ h1 span::after { margin-left: -.34em; }
 .btn:active { background: #fff; box-shadow: 0 6px 34px rgb(255 255 255 / .3); color: var(--red); transition-duration: 0s; }
 .btn svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 /* Призыв написать стоит посередине между кнопками и надписью «Условия» */
-.hero__note { align-self: center; margin-bottom: -4px; padding: 10px 0; font-size: min(15px, 3.85vw); font-weight: 500; line-height: 1.5; }
+.hero__note { align-self: center; padding: 10px 0; font-size: min(15px, 3.85vw); font-weight: 500; line-height: 1.5; }
 .company { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin-top: 14px; color: var(--muted); font-size: 12px; font-style: normal; }
 
-/* Ссылка на вторую страницу */
-.more { position: absolute; bottom: 8px; left: 50%; display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 48px; padding: 0 20px; color: #fff; font-size: 14px; font-weight: 500; line-height: 1.2; text-decoration: none; translate: -50%; -webkit-tap-highlight-color: transparent; }
-.more svg { width: 20px; height: 20px; fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: nudge 1.8s ease-in-out infinite; }
-@keyframes nudge { 50% { transform: translateY(5px); } }
-@media (hover: hover) { .more:hover { color: var(--red); } }
+/* Кнопка «Условия», ведёт на вторую страницу */
+.more { position: absolute; bottom: 16px; left: 50%; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 22px; border: 1px solid rgb(255 255 255 / .55); border-radius: 22px; color: #fff; font-size: 14px; font-weight: 500; line-height: 1.2; text-decoration: none; translate: -50%; -webkit-tap-highlight-color: transparent; transition: background-color .2s, color .2s; }
+.more svg { width: 18px; height: 18px; fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .more:hover { background: #fff; color: var(--red); } }
+.more:active { background: #fff; color: var(--red); transition-duration: 0s; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 @media (min-width: 600px) and (min-height: 540px) {
