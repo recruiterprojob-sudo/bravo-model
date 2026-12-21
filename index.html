@@ -49,14 +49,30 @@
       </div>
       <p class="hero__note">Напиши нам в&nbsp;Telegram или&nbsp;WhatsApp,<br>расскажем о&nbsp;полных условиях и&nbsp;кастинге</p>
     </div>
-    <!-- Данные компании, нужны до запуска рекламы:
-    <address class="company"><span>Юрлицо и рег. номер</span> <span>Город, улица, дом</span></address>
-    -->
     <a class="more" href="#terms">Условия<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
   </section>
 
-  <!-- Вторая страница: пока пустая, содержимое вставляйте внутрь -->
-  <section class="page" id="terms"></section>
+  <!-- Вторая страница: условия -->
+  <section class="page" id="terms" aria-labelledby="terms-title">
+    <h2 id="terms-title">Условия</h2>
+    <ul class="terms">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.500"/><path d="M6.500 12h.01M17.500 12h.01"/></svg><h3>Понятная оплата</h3><p>Сумму называем до начала работы</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.700 2.700L16 9.500"/></svg><h3>Выплаты после каждой съёмки</h3><p>Не нужно ждать конца месяца</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5.500v-5.500h-5V20H4Z"/></svg><h3>Жильё за счёт агентства</h3><p>Адрес и условия сообщаем заранее</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></svg><h3>Работа в удобном штате</h3><p>Выбери, где тебе удобно сниматься</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.500 9.500 9.500-4.500 9.500 4.500-9.500 4.500Z"/><path d="M6.500 11.500V16c1.600 1.300 3.400 2 5.500 2s3.900-.7 5.500-2v-4.500"/></svg><h3>Обучение с нуля</h3><p>Опыт не нужен, всему научим</p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="2"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/></svg><h3>Индивидуальный график</h3><p>Дни съёмок согласуем с тобой</p></li>
+    </ul>
+    <div class="messengers" role="group" aria-label="Связаться с нами">
+      <a class="btn" data-contact="telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.500L18 7l-7 8 6 4.500Z"/><path d="M9 13.500V20l3-3.500"/></svg>Telegram</a>
+      <a class="btn" data-contact="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500 5 16a8.500 8.500 0 1 1 3.200 3.100Z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.800-2-1-1 .8c-1-.5-1.800-1.300-2.300-2.300l.8-1-1-2Z"/></svg>WhatsApp</a>
+    </div>
+    <p class="page__note">Набор от&nbsp;18&nbsp;лет</p>
+    <!-- Данные компании, нужны до запуска рекламы:
+    <address class="company"><span>Юрлицо и рег. номер</span> <span>Город, улица, дом</span></address>
+    -->
+    <footer class="copyright">© 2026 Bravo Model Agency. <span>Все права защищены.</span></footer>
+  </section>
   </main>
 
   <script src="js/main.js"></script>
