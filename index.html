@@ -3,6 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    // Запоминаем высоту экрана при открытии. На телефоне она меняется, когда при прокрутке
+    // прячутся панели браузера, и фото от этого увеличивалось. Обновляем только при повороте
+    (() => {
+      const touch = matchMedia('(hover: none)');
+      let width = 0;
+      const lock = () => {
+        if (!innerHeight || (touch.matches && innerWidth === width)) return;
+        width = innerWidth;
+        document.documentElement.style.setProperty('--vh', `${innerHeight / 100}px`);
+      };
+      lock();
+      addEventListener('resize', lock);
+      addEventListener('load', () => { if (scrollY <= 0) width = 0; lock(); }, { once: true });
+    })();
+  </script>
   <title>Bravo Model Agency: ищем моделей для съёмок</title>
   <meta name="description" content="Bravo Model Agency набирает моделей от 18 лет для съёмок каталогов и рекламы. Опыт не обязателен, кастинг бесплатный.">
   <meta property="og:title" content="Bravo Model Agency: ищем моделей для съёмок">
@@ -31,7 +47,7 @@
         <a class="btn" data-contact="telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.500L18 7l-7 8 6 4.500Z"/><path d="M9 13.500V20l3-3.500"/></svg>Telegram</a>
         <a class="btn" data-contact="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500 5 16a8.500 8.500 0 1 1 3.200 3.100Z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.800-2-1-1 .8c-1-.5-1.800-1.300-2.300-2.300l.8-1-1-2Z"/></svg>WhatsApp</a>
       </div>
-      <p class="hero__note">Напиши нам в&nbsp;Telegram или&nbsp;WhatsApp,<br>расскажем о&nbsp;съёмках и&nbsp;кастинге</p>
+      <p class="hero__note">Напиши нам в&nbsp;Telegram или&nbsp;WhatsApp,<br>расскажем о&nbsp;полных условиях и&nbsp;кастинге</p>
     </div>
     <!-- Данные компании, нужны до запуска рекламы:
     <address class="company"><span>Юрлицо и рег. номер</span> <span>Город, улица, дом</span></address>

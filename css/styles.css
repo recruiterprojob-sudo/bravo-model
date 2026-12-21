@@ -3,17 +3,19 @@
   --deep: #000;
   --red: #e32040;
   --muted: #b0b0b0;
-  --header: 64px;
+  --header: clamp(48px, 8.5 * var(--vh), 64px);
   --gutter: 20px;
-  --top: clamp(16px, 3.4vh, 32px); /* отступ сверху на телефоне: логотип и фото опускаются вместе */
-  --bottom: calc(56px + env(safe-area-inset-bottom, 0px)); /* место под «Условия» внизу первого экрана */
+  --vh: 1vh; /* 1% высоты экрана. Скрипт в index.html запоминает её при открытии: см. там */
+  --top: clamp(16px, 3.4 * var(--vh), 32px); /* отступ сверху на телефоне: логотип и фото опускаются вместе */
+  --bottom: 56px; /* место под «Условия» внизу первого экрана */
   color-scheme: dark;
 }
+@supports (height: 1svh) { :root { --vh: 1svh; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--deep); }
-/* svh не меняется, когда при прокрутке прячется адресная строка телефона, поэтому экран не прыгает */
-body { display: grid; grid-template: var(--header) minmax(calc(100vh - var(--header)), auto) auto / minmax(0, 1fr); grid-template-rows: var(--header) minmax(calc(100svh - var(--header)), auto) auto; margin: 0; color: #fff; font: 400 16px/1.5 Montserrat, "Segoe UI", Arial, sans-serif; }
+/* Высоты считаются от --vh, а не от vh: иначе фото увеличивалось бы, когда при прокрутке прячутся панели браузера */
+body { display: grid; grid-template: var(--header) minmax(calc(100 * var(--vh) - var(--header)), auto) auto / minmax(0, 1fr); margin: 0; color: #fff; font: 400 16px/1.5 Montserrat, "Segoe UI", Arial, sans-serif; }
 main { display: contents; }
 h1, p { margin: 0; }
 img, svg { display: block; }
@@ -38,24 +40,24 @@ img, svg { display: block; }
   text-align: center;
 }
 /* Градиент повторяет цвета верхнего края фото, поэтому полоса над ним незаметна */
-.photo { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: linear-gradient(90deg, #220b05, #37100b 12%, #481210 24%, #521413 50%, #501411 75%, #4c100f 87%, #410e0b) 50% 0 / max(100vw, 66.7vh) 100% no-repeat; }
+.photo { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: linear-gradient(90deg, #220b05, #37100b 12%, #481210 24%, #521413 50%, #501411 75%, #4c100f 87%, #410e0b) 50% 0 / max(100vw, 66.7 * var(--vh)) 100% no-repeat; }
 .photo img { position: absolute; top: var(--top); left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; will-change: transform; }
 .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(12 6 7 / .55), rgb(12 6 7 / 0) 16% 28%, rgb(12 6 7 / .6) 41%, rgb(12 6 7 / .93) 50%, rgb(12 6 7 / .98) 60%); }
 
 /* Низ первого экрана плавно уходит в чёрный фон второй страницы */
 .hero::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 22%; background: linear-gradient(rgb(0 0 0 / 0), var(--deep)); }
 
-/* Вторая страница, высотой в один экран */
-.page { grid-area: 3 / 1; min-height: 100vh; min-height: 100svh; background: var(--deep); }
+/* Вторая страница, высотой в один экран. Заходит на 1px вверх, чтобы на стыке не было полоски от фото */
+.page { position: relative; grid-area: 3 / 1; margin-top: -1px; min-height: 100vh; min-height: 100lvh; background: var(--deep); }
 
 /* Текст начинается чуть выше середины экрана, на уровне талии, и закрывает разрезы на платьях */
-.hero__text { display: grid; grid-template-rows: auto auto auto 1fr; justify-items: center; width: 100%; min-height: calc(55vh - 8px - var(--bottom)); min-height: calc(55svh - 8px - var(--bottom)); margin-top: auto; }
+.hero__text { display: grid; grid-template-rows: auto auto auto 1fr; justify-items: center; width: 100%; min-height: calc(55 * var(--vh) - 8px - var(--bottom)); margin-top: auto; }
 /* Заголовок как на обложке журнала: мелкая строка с красными линиями и крупное слово */
-h1 { font-size: min(16vw, 13vh, 104px); font-weight: 300; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+h1 { font-size: min(16vw, 13 * var(--vh), 104px); font-weight: 300; line-height: 1; text-transform: uppercase; white-space: nowrap; }
 h1 span { display: flex; align-items: center; gap: .7em; margin-bottom: .3em; font-size: .3em; font-weight: 500; letter-spacing: .34em; }
 h1 span::before, h1 span::after { content: ""; flex: 1; height: 2px; background: var(--red); }
 h1 span::after { margin-left: -.34em; }
-.hero__offer { margin: 1.6vh 0 3vh; font-size: clamp(12px, 3.4vw, 14px); line-height: 1.4; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+.hero__offer { margin: calc(1.6 * var(--vh)) 0 calc(3 * var(--vh)); font-size: clamp(12px, 3.4vw, 14px); line-height: 1.4; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
 
 .messengers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 360px; }
 .btn {
@@ -63,7 +65,7 @@ h1 span::after { margin-left: -.34em; }
   align-items: center;
   justify-content: center;
   gap: 9px;
-  min-height: 54px;
+  min-height: clamp(48px, 7.2 * var(--vh), 54px);
   padding: 0 10px;
   border-radius: 27px;
   background: var(--red);
@@ -84,22 +86,16 @@ h1 span::after { margin-left: -.34em; }
 .btn:active { background: #fff; box-shadow: 0 6px 34px rgb(255 255 255 / .3); color: var(--red); transition-duration: 0s; }
 .btn svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 /* Призыв написать стоит посередине между кнопками и надписью «Условия» */
-.hero__note { align-self: center; margin-bottom: -4px; padding: 10px 0; font-size: min(15px, 4vw); font-weight: 500; line-height: 1.5; }
+.hero__note { align-self: center; margin-bottom: -4px; padding: 10px 0; font-size: min(15px, 3.85vw); font-weight: 500; line-height: 1.5; }
 .company { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin-top: 14px; color: var(--muted); font-size: 12px; font-style: normal; }
 
 /* Ссылка на вторую страницу */
-.more { position: absolute; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); left: 50%; display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 48px; padding: 0 20px; color: #fff; font-size: 14px; font-weight: 500; line-height: 1.2; text-decoration: none; translate: -50%; -webkit-tap-highlight-color: transparent; }
+.more { position: absolute; bottom: 8px; left: 50%; display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 48px; padding: 0 20px; color: #fff; font-size: 14px; font-weight: 500; line-height: 1.2; text-decoration: none; translate: -50%; -webkit-tap-highlight-color: transparent; }
 .more svg { width: 20px; height: 20px; fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: nudge 1.8s ease-in-out infinite; }
 @keyframes nudge { 50% { transform: translateY(5px); } }
 @media (hover: hover) { .more:hover { color: var(--red); } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-@media (max-height: 680px) and (max-width: 599px) {
-  :root { --header: 48px; }
-  .hero__offer { margin: 6px 0 12px; }
-  .btn { min-height: 48px; }
-  .company { margin-top: 8px; }
-}
 @media (min-width: 600px) and (min-height: 540px) {
   :root { --gutter: 40px; }
   .hero__offer { font-size: 17px; }
@@ -115,7 +111,7 @@ h1 span::after { margin-left: -.34em; }
   .photo::after { inset: 0 auto auto 50%; width: max(100cqw, 66.7cqh); aspect-ratio: 736 / 1104; translate: -50%; background: linear-gradient(rgb(20 8 10 / 0) 32%, rgb(20 8 10 / .55) 41%, rgb(20 8 10 / .94) 48%, #14080a 58%), linear-gradient(90deg, rgb(20 8 10 / .4), rgb(20 8 10 / 0) 45%); }
   .hero__text { flex: 1; grid-template-rows: 0 auto auto auto 1fr; justify-items: start; min-height: 0; margin: 0; }
   .hero__text::before { content: ""; } /* занимает верхний пустой ряд */
-  h1 { font-size: min(6.2vw, 15vh, 88px); }
+  h1 { font-size: min(6.2vw, 15 * var(--vh), 88px); }
   h1 span { letter-spacing: .3em; }
   h1 span::before { display: none; }
   .hero__offer { margin: 6px 0 12px; }
@@ -124,10 +120,10 @@ h1 span::after { margin-left: -.34em; }
   .company { justify-content: flex-start; margin-top: 6px; }
 }
 @media (min-width: 900px) and (min-height: 540px) and (orientation: landscape) {
-  :root { --header: min(88px, 11vh); --gutter: 48px; }
+  :root { --header: min(88px, 11 * var(--vh)); --gutter: 48px; }
   .logo { height: calc(var(--header) * .53); }
   .hero__text { grid-template-rows: .7fr auto auto auto 1fr; }
-  .hero__offer { margin: 2.4vh 0 3.4vh; font-size: clamp(14px, 1.2vw, 18px); }
+  .hero__offer { margin: calc(2.4 * var(--vh)) 0 calc(3.4 * var(--vh)); font-size: clamp(14px, 1.2vw, 18px); }
   .btn { min-height: 56px; }
   .hero__note { font-size: 16px; }
 }
