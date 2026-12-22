@@ -103,7 +103,7 @@ h1 span::after { margin-left: -.2em; }
 .company { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin-top: 14px; color: var(--muted); font-size: 12px; font-style: normal; }
 
 /* Кнопка «Условия», ведёт на вторую страницу */
-.more { position: absolute; bottom: var(--edge); left: 50%; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 22px; border: 1px solid rgb(255 255 255 / .55); border-radius: 22px; color: #fff; font-size: 14px; font-weight: 500; line-height: 1.2; text-decoration: none; translate: -50%; -webkit-tap-highlight-color: transparent; transition: background-color .2s, color .2s; }
+.more { position: absolute; bottom: var(--edge); left: 0; right: 0; display: flex; width: -moz-fit-content; width: fit-content; margin: 0 auto; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 22px; border: 1px solid rgb(255 255 255 / .55); border-radius: 22px; color: #fff; font-size: 14px; font-weight: 500; line-height: 1.2; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background-color .2s, color .2s; }
 .more svg { width: 18px; height: 18px; fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) { .more:hover { background: #fff; color: var(--red); } }
 .more:active { background: #fff; color: var(--red); transition-duration: 0s; }

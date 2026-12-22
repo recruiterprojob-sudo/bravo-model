@@ -20,11 +20,16 @@
     })();
   </script>
   <title>Bravo Model Agency: набор в модельное агентство</title>
-  <meta name="description" content="Bravo Model Agency набирает моделей от 18 лет для съёмок каталогов и рекламы. Опыт не обязателен, кастинг бесплатный.">
+  <meta name="description" content="Bravo Model Agency набирает моделей от 18 лет. Обучение с нуля, выплаты после каждой съёмки, индивидуальный график.">
   <meta property="og:title" content="Bravo Model Agency: набор в модельное агентство">
-  <meta property="og:description" content="Модели от 18 лет, можно без опыта. Кастинг бесплатный.">
+  <meta property="og:description" content="Модели от 18 лет. Обучение с нуля, выплаты после каждой съёмки, индивидуальный график.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bravo-model.vercel.app/">
+  <meta property="og:image" content="https://bravo-model.vercel.app/img/og.jpg">
+  <link rel="canonical" href="https://bravo-model.vercel.app/">
   <meta name="theme-color" content="#000000">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e32040'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="48x48" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap">
@@ -34,20 +39,20 @@
 </head>
 <body>
   <header class="header">
-    <img class="logo" src="img/logo.webp" width="778" height="282" alt="Bravo Model Agency">
+    <img class="logo" src="img/logo-small.png" width="400" height="145" alt="Bravo Model Agency">
   </header>
 
   <main>
   <section class="hero">
     <!-- Фоновое фото. Затемнение снизу задаётся в css/styles.css, .photo::after -->
-    <div class="photo"><img src="img/background.jpg" width="736" height="1104" alt=""></div>
+    <div class="photo"><img src="img/background.jpg" width="736" height="1104" alt="" fetchpriority="high"></div>
     <div class="hero__text">
       <h1><span>Набор в модельное</span> агентство</h1>
       <p class="hero__offer">Открой для себя мир моделинга</p>
-      <!-- Ник и номер задаются в начале js/main.js -->
+      <!-- Контакты стоят прямо в ссылках, такие же кнопки есть на второй странице. После «text=» готовое сообщение -->
       <div class="messengers" role="group" aria-label="Связаться с нами">
-        <a class="btn" data-contact="telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.500L18 7l-7 8 6 4.500Z"/><path d="M9 13.500V20l3-3.500"/></svg>Telegram</a>
-        <a class="btn" data-contact="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500 5 16a8.500 8.500 0 1 1 3.200 3.100Z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.800-2-1-1 .8c-1-.5-1.800-1.300-2.300-2.300l.8-1-1-2Z"/></svg>WhatsApp</a>
+        <a class="btn" data-contact="Telegram" href="https://t.me/bravo_lomova?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.500L18 7l-7 8 6 4.500Z"/><path d="M9 13.500V20l3-3.500"/></svg>Telegram</a>
+        <a class="btn" data-contact="WhatsApp" href="https://wa.me/17865690892?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500 5 16a8.500 8.500 0 1 1 3.200 3.100Z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.800-2-1-1 .8c-1-.5-1.800-1.300-2.300-2.300l.8-1-1-2Z"/></svg>WhatsApp</a>
       </div>
       <p class="hero__note">Напиши нам в&nbsp;Telegram или&nbsp;WhatsApp,<br>расскажем о&nbsp;полных условиях и&nbsp;кастинге</p>
     </div>
@@ -67,8 +72,8 @@
     </ul>
     <p class="page__cta">Свяжитесь с&nbsp;нами в&nbsp;удобном мессенджере</p>
     <div class="messengers" role="group" aria-label="Связаться с нами">
-      <a class="btn" data-contact="telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.500L18 7l-7 8 6 4.500Z"/><path d="M9 13.500V20l3-3.500"/></svg>Telegram</a>
-      <a class="btn" data-contact="whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500 5 16a8.500 8.500 0 1 1 3.200 3.100Z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.800-2-1-1 .8c-1-.5-1.800-1.300-2.300-2.300l.8-1-1-2Z"/></svg>WhatsApp</a>
+      <a class="btn" data-contact="Telegram" href="https://t.me/bravo_lomova?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.500L18 7l-7 8 6 4.500Z"/><path d="M9 13.500V20l3-3.500"/></svg>Telegram</a>
+      <a class="btn" data-contact="WhatsApp" href="https://wa.me/17865690892?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500 5 16a8.500 8.500 0 1 1 3.200 3.100Z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.800-2-1-1 .8c-1-.5-1.800-1.300-2.300-2.300l.8-1-1-2Z"/></svg>WhatsApp</a>
     </div>
     <p class="page__note">Набор от&nbsp;18&nbsp;лет</p>
     <!-- Данные компании, нужны до запуска рекламы:

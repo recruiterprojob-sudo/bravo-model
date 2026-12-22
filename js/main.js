@@ -1,14 +1,6 @@
 (() => {
   'use strict';
 
-  // Контакты для всех кнопок на странице
-  const CONTACTS = {
-    telegram: 'bravo_lomova', // ник без @
-    whatsapp: '+17865690892', // номер с кодом страны
-  };
-  // Этот текст уже будет набран в чате, человеку останется нажать «Отправить»
-  const MESSAGE = 'Здравствуйте! Хочу узнать условия работы';
-
   // Номер пикселя Meta. На компьютере при разработке пиксель выключен, чтобы не портить статистику
   const PIXEL_ID = '3655895361259257';
   const pixelOn = !['localhost', '127.0.0.1'].includes(location.hostname);
@@ -31,22 +23,11 @@
   track('init', PIXEL_ID);
   track('track', 'PageView'); // открытие страницы
 
-  const telegram = CONTACTS.telegram.trim().replace(/^@/, '');
-  const phone = CONTACTS.whatsapp.replace(/\D/g, '');
-  const text = encodeURIComponent(MESSAGE);
-  const urls = {
-    telegram: telegram && `https://t.me/${telegram}?text=${text}`,
-    whatsapp: phone && `https://wa.me/${phone}?text=${text}`,
-  };
+  // Нажатия на мессенджеры. Contact — общее событие для настройки рекламы,
+  // второе показывает, какой мессенджер выбрали
   document.querySelectorAll('[data-contact]').forEach((button) => {
-    const url = urls[button.dataset.contact];
-    if (!url) return;
-    button.href = url;
-    button.target = '_blank';
-    button.rel = 'noopener';
-    // Contact — общее событие для настройки рекламы, второе показывает, какой мессенджер выбрали
     button.addEventListener('click', () => {
-      const name = button.dataset.contact === 'telegram' ? 'Telegram' : 'WhatsApp';
+      const name = button.dataset.contact;
       track('track', 'Contact', { content_name: name });
       track('trackCustom', `${name}Click`);
     });
@@ -93,7 +74,7 @@
     let start;
     const step = (now) => {
       if (current !== run) return; // человек начал листать сам
-      start ??= now;
+      if (start === undefined) start = now;
       const progress = Math.min((now - start) / SCROLL_TIME, 1);
       window.scrollTo(0, from + distance * (1 - Math.cos(Math.PI * progress)) / 2);
       movePhoto();
