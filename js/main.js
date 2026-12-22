@@ -1,17 +1,20 @@
 (() => {
   'use strict';
 
-  // Впишите контакты, и кнопки на странице заработают
+  // Контакты для всех кнопок на странице
   const CONTACTS = {
-    telegram: '', // ник без @, например: my_studio
-    whatsapp: '', // номер с кодом страны, например: +7 900 000-00-00
+    telegram: 'bravo_lomova', // ник без @
+    whatsapp: '+17865690892', // номер с кодом страны
   };
+  // Этот текст уже будет набран в чате, человеку останется нажать «Отправить»
+  const MESSAGE = 'Здравствуйте! Хочу узнать условия работы';
 
   const telegram = CONTACTS.telegram.trim().replace(/^@/, '');
   const phone = CONTACTS.whatsapp.replace(/\D/g, '');
+  const text = encodeURIComponent(MESSAGE);
   const urls = {
-    telegram: telegram && `https://t.me/${telegram}`,
-    whatsapp: phone && `https://wa.me/${phone}`,
+    telegram: telegram && `https://t.me/${telegram}?text=${text}`,
+    whatsapp: phone && `https://wa.me/${phone}?text=${text}`,
   };
   document.querySelectorAll('[data-contact]').forEach((button) => {
     const url = urls[button.dataset.contact];
