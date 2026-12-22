@@ -66,10 +66,10 @@ h2::after { content: ""; flex: 1; height: 2px; background: var(--red); }
 /* Текст начинается чуть выше середины экрана, на уровне талии, и закрывает разрезы на платьях */
 .hero__text { display: grid; grid-template-rows: auto auto auto 1fr; justify-items: center; width: 100%; min-height: calc(55 * var(--vh) - 8px - var(--bottom)); margin-top: auto; }
 /* Заголовок как на обложке журнала: мелкая строка с красными линиями и крупное слово */
-h1 { font-size: min(16vw, 13 * var(--vh), 104px); font-weight: 300; line-height: 1; text-transform: uppercase; white-space: nowrap; }
-h1 span { display: flex; align-items: center; gap: .7em; margin-bottom: .3em; font-size: .3em; font-weight: 500; letter-spacing: .34em; }
+h1 { font-size: min(14vw, 11 * var(--vh), 88px); font-weight: 300; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+h1 span { display: flex; align-items: center; gap: .7em; margin-bottom: .3em; font-size: .3em; font-weight: 500; letter-spacing: .2em; }
 h1 span::before, h1 span::after { content: ""; flex: 1; height: 2px; background: var(--red); }
-h1 span::after { margin-left: -.34em; }
+h1 span::after { margin-left: -.2em; }
 .hero__offer { margin: calc(1.6 * var(--vh)) 0 calc(3 * var(--vh)); font-size: clamp(12px, 3.4vw, 14px); line-height: 1.4; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
 
 .messengers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 360px; }
@@ -127,8 +127,7 @@ h1 span::after { margin-left: -.34em; }
   .photo::after { inset: 0 auto auto 50%; width: max(100cqw, 66.7cqh); aspect-ratio: 736 / 1104; translate: -50%; background: linear-gradient(rgb(20 8 10 / 0) 32%, rgb(20 8 10 / .55) 41%, rgb(20 8 10 / .94) 48%, #14080a 58%), linear-gradient(90deg, rgb(20 8 10 / .4), rgb(20 8 10 / 0) 45%); }
   .hero__text { flex: 1; grid-template-rows: 0 auto auto auto 1fr; justify-items: start; min-height: 0; margin: 0; }
   .hero__text::before { content: ""; } /* занимает верхний пустой ряд */
-  h1 { font-size: min(6.2vw, 15 * var(--vh), 88px); }
-  h1 span { letter-spacing: .3em; }
+  h1 { font-size: min(5.4vw, 13 * var(--vh), 78px); }
   h1 span::before { display: none; }
   .hero__offer { margin: 6px 0 12px; }
   .btn { min-height: 46px; }
