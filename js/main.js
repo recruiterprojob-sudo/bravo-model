@@ -9,6 +9,28 @@
   // Этот текст уже будет набран в чате, человеку останется нажать «Отправить»
   const MESSAGE = 'Здравствуйте! Хочу узнать условия работы';
 
+  // Номер пикселя Meta. На компьютере при разработке пиксель выключен, чтобы не портить статистику
+  const PIXEL_ID = '3655895361259257';
+  const pixelOn = !['localhost', '127.0.0.1'].includes(location.hostname);
+  if (pixelOn && !window.fbq) {
+    const fbq = window.fbq = function () {
+      if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+      else fbq.queue.push(arguments);
+    };
+    window._fbq = fbq;
+    fbq.push = fbq;
+    fbq.loaded = true;
+    fbq.version = '2.0';
+    fbq.queue = [];
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.append(script);
+  }
+  const track = (...args) => { if (pixelOn) window.fbq(...args); };
+  track('init', PIXEL_ID);
+  track('track', 'PageView'); // открытие страницы
+
   const telegram = CONTACTS.telegram.trim().replace(/^@/, '');
   const phone = CONTACTS.whatsapp.replace(/\D/g, '');
   const text = encodeURIComponent(MESSAGE);
@@ -22,6 +44,12 @@
     button.href = url;
     button.target = '_blank';
     button.rel = 'noopener';
+    // Contact — общее событие для настройки рекламы, второе показывает, какой мессенджер выбрали
+    button.addEventListener('click', () => {
+      const name = button.dataset.contact === 'telegram' ? 'Telegram' : 'WhatsApp';
+      track('track', 'Contact', { content_name: name });
+      track('trackCustom', `${name}Click`);
+    });
   });
 
   // Параллакс: при прокрутке фото отстаёт от страницы. Тень остаётся на месте.
