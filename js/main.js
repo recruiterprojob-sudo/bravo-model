@@ -2,7 +2,7 @@
   'use strict';
 
   // Номер пикселя Meta. На компьютере при разработке пиксель выключен, чтобы не портить статистику
-  const PIXEL_ID = '3655895361259257';
+  const PIXEL_ID = '1488749100120831';
   const pixelOn = !['localhost', '127.0.0.1'].includes(location.hostname);
   if (pixelOn && !window.fbq) {
     const fbq = window.fbq = function () {
