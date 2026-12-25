@@ -2,7 +2,7 @@
   'use strict';
 
   // Номер пикселя Meta. На компьютере при разработке пиксель выключен, чтобы не портить статистику
-  const PIXEL_ID = '1488749100120831';
+  const PIXEL_ID = '1558795640648241';
   const pixelOn = !['localhost', '127.0.0.1'].includes(location.hostname);
   if (pixelOn && !window.fbq) {
     const fbq = window.fbq = function () {
@@ -25,7 +25,7 @@
 
   // Нажатия на мессенджеры. Contact — общее событие для настройки рекламы,
   // второе показывает, какой мессенджер выбрали.
-  // Lead здесь не отправляем: его создают правила в настройках самого пикселя (Events Manager)
+  // Lead не отправляем. Если понадобится, сначала проверить, нет ли правила Lead в Events Manager: иначе он посчитается дважды
   document.querySelectorAll('[data-contact]').forEach((button) => {
     button.addEventListener('click', () => {
       const name = button.dataset.contact;
