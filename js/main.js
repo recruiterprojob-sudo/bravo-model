@@ -23,11 +23,12 @@
   track('init', PIXEL_ID);
   track('track', 'PageView'); // открытие страницы
 
-  // Нажатия на мессенджеры. Contact — общее событие для настройки рекламы,
-  // второе показывает, какой мессенджер выбрали
+  // Нажатия на мессенджеры. Lead и Contact — стандартные события для настройки рекламы,
+  // третье показывает, какой мессенджер выбрали
   document.querySelectorAll('[data-contact]').forEach((button) => {
     button.addEventListener('click', () => {
       const name = button.dataset.contact;
+      track('track', 'Lead', { content_name: name });
       track('track', 'Contact', { content_name: name });
       track('trackCustom', `${name}Click`);
     });
